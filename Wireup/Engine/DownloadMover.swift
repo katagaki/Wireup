@@ -3,8 +3,9 @@ import Foundation
 actor DownloadMover {
 
     enum Problem: Equatable, Sendable {
-        case downloadsUnavailable
-        case iCloudDriveUnavailable
+        case sourceUnavailable
+        case destinationUnavailable
+        case sameFolder
         case moveFailed(String)
     }
 
@@ -28,8 +29,9 @@ actor DownloadMover {
         .isRegularFileKey, .fileSizeKey, .contentModificationDateKey, .addedToDirectoryDateKey
     ]
 
-    private let source: URL
-    private let iCloudDrive: URL
+    private var source: URL
+    private var destination: URL
+    private var createDestinationIfParentExists: Bool
     private let settleTime: TimeInterval
     private let queue = DispatchSerialQueue(label: "com.tsubuzaki.WireUp.mover", qos: .utility)
     private var snapshots: [String: Snapshot] = [:]
@@ -37,14 +39,34 @@ actor DownloadMover {
     // File coordination and privacy prompts block, so keep them off the shared pool.
     nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
 
-    init(source: URL, iCloudDrive: URL, settleTime: TimeInterval = 5) {
+    init(
+        source: URL,
+        destination: URL,
+        createDestinationIfParentExists: Bool = false,
+        settleTime: TimeInterval = 5
+    ) {
         self.source = source
-        self.iCloudDrive = iCloudDrive
+        self.destination = destination
+        self.createDestinationIfParentExists = createDestinationIfParentExists
         self.settleTime = settleTime
+    }
+
+    func configure(source: URL, destination: URL, createDestinationIfParentExists: Bool) {
+        if source.standardizedFileURL != self.source.standardizedFileURL {
+            snapshots.removeAll()
+        }
+        self.source = source
+        self.destination = destination
+        self.createDestinationIfParentExists = createDestinationIfParentExists
     }
 
     func scan(rules: [ExclusionRule], addedSince start: Date, now: Date = .now) -> ScanResult {
         var result = ScanResult()
+
+        if isSameFolder {
+            result.problem = .sameFolder
+            return result
+        }
 
         let files: [URL]
         do {
@@ -54,7 +76,7 @@ actor DownloadMover {
                 options: .skipsHiddenFiles
             )
         } catch {
-            result.problem = .downloadsUnavailable
+            result.problem = .sourceUnavailable
             return result
         }
 
@@ -75,15 +97,15 @@ actor DownloadMover {
         snapshots = current
 
         guard !current.isEmpty else { return result }
-        guard let destination = destinationFolder() else {
-            result.problem = .iCloudDriveUnavailable
+        guard let folder = destinationFolder() else {
+            result.problem = .destinationUnavailable
             return result
         }
 
         for file in ready {
             let name = file.lastPathComponent
             do {
-                try move(file, into: destination)
+                try move(file, into: folder)
                 snapshots[name] = nil
                 result.moved.append(name)
             } catch {
@@ -92,6 +114,11 @@ actor DownloadMover {
             }
         }
         return result
+    }
+
+    private var isSameFolder: Bool {
+        destination.resolvingSymlinksInPath().standardizedFileURL
+            == source.resolvingSymlinksInPath().standardizedFileURL
     }
 
     private func snapshot(of file: URL, rules: [ExclusionRule], addedSince start: Date, now: Date) -> Snapshot? {
@@ -106,16 +133,21 @@ actor DownloadMover {
     }
 
     private func destinationFolder() -> URL? {
+        guard !isSameFolder else { return nil }
         var isDirectory: ObjCBool = false
-        guard FileManager.default.fileExists(atPath: iCloudDrive.path, isDirectory: &isDirectory),
+        if FileManager.default.fileExists(atPath: destination.path, isDirectory: &isDirectory) {
+            return isDirectory.boolValue ? destination : nil
+        }
+        guard createDestinationIfParentExists else { return nil }
+        let parent = destination.deletingLastPathComponent()
+        guard FileManager.default.fileExists(atPath: parent.path, isDirectory: &isDirectory),
               isDirectory.boolValue else { return nil }
-        let folder = iCloudDrive.appending(path: "Downloads", directoryHint: .isDirectory)
         do {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: false)
         } catch {
             return nil
         }
-        return folder.resolvingSymlinksInPath() == source.resolvingSymlinksInPath() ? nil : folder
+        return isSameFolder ? nil : destination
     }
 
     private func move(_ file: URL, into folder: URL) throws {

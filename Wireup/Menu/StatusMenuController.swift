@@ -57,13 +57,17 @@ final class StatusMenuController: NSObject {
         if controller.isPaused {
             return ("StatusIconPaused", String(localized: "Status.Paused"))
         }
+        let sourceName = Preferences.displayName(for: controller.sourceFolder)
+        let destinationName = Preferences.displayName(for: controller.destinationFolder)
         return switch controller.problem {
         case nil:
-            ("StatusIconWatching", String(localized: "Status.Watching"))
-        case .downloadsUnavailable:
-            ("StatusIconError", String(localized: "Status.DownloadsUnavailable"))
-        case .iCloudDriveUnavailable:
-            ("StatusIconError", String(localized: "Status.ICloudDriveUnavailable"))
+            ("StatusIconWatching", String(localized: "Status.Watching \(sourceName) \(destinationName)"))
+        case .sourceUnavailable:
+            ("StatusIconError", String(localized: "Status.SourceUnavailable \(sourceName)"))
+        case .destinationUnavailable:
+            ("StatusIconError", String(localized: "Status.DestinationUnavailable \(destinationName)"))
+        case .sameFolder:
+            ("StatusIconError", String(localized: "Status.SameFolder"))
         case .moveFailed(let name):
             ("StatusIconError", String(localized: "Status.MoveFailed \(name)"))
         }
