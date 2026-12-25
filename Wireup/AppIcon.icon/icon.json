@@ -1,0 +1,264 @@
+{
+  "fill-specializations": [
+    {
+      "value": {
+        "linear-gradient": [
+          "srgb:0.21000,0.66000,1.00000,1.00000",
+          "srgb:0.11000,0.25000,0.86000,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.25,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 0.75,
+            "y": 1.0
+          }
+        }
+      }
+    },
+    {
+      "appearance": "dark",
+      "value": {
+        "linear-gradient": [
+          "srgb:0.06500,0.09500,0.16500,1.00000",
+          "srgb:0.02500,0.03500,0.07500,1.00000"
+        ],
+        "orientation": {
+          "start": {
+            "x": 0.25,
+            "y": 0.0
+          },
+          "stop": {
+            "x": 0.75,
+            "y": 1.0
+          }
+        }
+      }
+    }
+  ],
+  "groups": [
+    {
+      "name": "Arrow",
+      "layers": [
+        {
+          "image-name": "Arrow.svg",
+          "name": "Arrow",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "extended-gray:1.00000,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.94000,1.00000,0.98000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.25
+      },
+      "specular": true,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Disc",
+      "blur-material-specializations": [
+        {
+          "value": 0.25
+        },
+        {
+          "appearance": "dark",
+          "value": 0.75
+        }
+      ],
+      "layers": [
+        {
+          "image-name": "Disc.svg",
+          "name": "Disc",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.20000,0.89000,0.66000,1.00000",
+                  "srgb:0.03000,0.68000,0.47000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.3,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.7,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.14000,0.84000,0.62000,1.00000",
+                  "srgb:0.02000,0.52000,0.38000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.3,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.7,
+                    "y": 1.0
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "layer-color",
+        "opacity": 0.58
+      },
+      "specular": true,
+      "translucency-specializations": [
+        {
+          "value": {
+            "enabled": true,
+            "value": 0.22
+          }
+        },
+        {
+          "appearance": "dark",
+          "value": {
+            "enabled": true,
+            "value": 0.42
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cloud",
+      "blur-material-specializations": [
+        {
+          "value": 0.15
+        },
+        {
+          "appearance": "dark",
+          "value": 0.65
+        }
+      ],
+      "layers": [
+        {
+          "image-name": "Cloud.svg",
+          "name": "Cloud",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "value": {
+                "linear-gradient": [
+                  "srgb:1.00000,1.00000,1.00000,1.00000",
+                  "srgb:0.90000,0.95000,1.00000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.5,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.5,
+                    "y": 1.0
+                  }
+                }
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "srgb:0.28000,0.68000,1.00000,1.00000",
+                  "srgb:0.10000,0.34000,0.86000,1.00000"
+                ],
+                "orientation": {
+                  "start": {
+                    "x": 0.35,
+                    "y": 0.0
+                  },
+                  "stop": {
+                    "x": 0.65,
+                    "y": 1.0
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "shadow-specializations": [
+        {
+          "value": {
+            "kind": "neutral",
+            "opacity": 0.4
+          }
+        },
+        {
+          "appearance": "dark",
+          "value": {
+            "kind": "layer-color",
+            "opacity": 0.55
+          }
+        }
+      ],
+      "specular": true,
+      "translucency-specializations": [
+        {
+          "value": {
+            "enabled": true,
+            "value": 0.16
+          }
+        },
+        {
+          "appearance": "dark",
+          "value": {
+            "enabled": true,
+            "value": 0.45
+          }
+        }
+      ]
+    },
+    {
+      "name": "DarkGlow",
+      "hidden-specializations": [
+        {
+          "value": true
+        },
+        {
+          "appearance": "dark",
+          "value": false
+        }
+      ],
+      "layers": [
+        {
+          "image-name": "DarkGlow.svg",
+          "name": "DarkGlow"
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
