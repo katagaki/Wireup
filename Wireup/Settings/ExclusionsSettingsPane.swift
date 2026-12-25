@@ -9,7 +9,7 @@ struct ExclusionsSettingsPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Exclusions.Header")
+            Text("Exclusions.Header \(Preferences.displayName(for: controller.sourceFolder))")
             VStack(spacing: 0) {
                 list
                 Divider()

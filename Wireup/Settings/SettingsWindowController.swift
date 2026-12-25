@@ -9,7 +9,7 @@ final class SettingsWindowController: NSWindowController {
         tabs.canPropagateSelectedChildViewControllerTitle = true
         tabs.transitionOptions = [.allowUserInteraction]
         tabs.addPane(String(localized: "Settings.General"), symbolName: "gearshape") {
-            GeneralSettingsPane()
+            GeneralSettingsPane(controller: controller)
         }
         tabs.addPane(String(localized: "Settings.Exclusions"), symbolName: "line.3.horizontal.decrease.circle") {
             ExclusionsSettingsPane(controller: controller)

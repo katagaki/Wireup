@@ -154,19 +154,19 @@
         }
       }
     },
-    "Exclusions.Header": {
+    "Exclusions.Header %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Files matching any of these rules stay in Downloads:"
+            "value": "Files matching any of these rules stay in %@:"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "次のいずれかに一致するファイルは“ダウンロード”に残ります:"
+            "value": "次のいずれかに一致するファイルは“%@”に残ります:"
           }
         }
       }
@@ -562,6 +562,23 @@
         }
       }
     },
+    "Settings.Destination": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動先:"
+          }
+        }
+      }
+    },
     "Settings.Exclusions": {
       "extractionState": "manual",
       "localizations": {
@@ -575,6 +592,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "除外"
+          }
+        }
+      }
+    },
+    "Settings.Folder.Other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other…"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他…"
           }
         }
       }
@@ -647,6 +681,23 @@
         }
       }
     },
+    "Settings.Source": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source:"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移動元:"
+          }
+        }
+      }
+    },
     "Settings.Startup": {
       "extractionState": "manual",
       "localizations": {
@@ -664,36 +715,19 @@
         }
       }
     },
-    "Status.DownloadsUnavailable": {
+    "Status.DestinationUnavailable %@": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Can’t read the Downloads folder"
+            "value": "Can’t find “%@”"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "“ダウンロード”フォルダを読み込めません"
-          }
-        }
-      }
-    },
-    "Status.ICloudDriveUnavailable": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Can’t find iCloud Drive"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iCloud Driveが見つかりません"
+            "value": "“%@”が見つかりません"
           }
         }
       }
@@ -732,19 +766,53 @@
         }
       }
     },
-    "Status.Watching": {
+    "Status.SameFolder": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Moving new downloads to iCloud Drive"
+            "value": "Source and destination folders can’t be the same"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "新しいダウンロードをiCloud Driveに移動します"
+            "value": "移動元と移動先のフォルダは同じにできません"
+          }
+        }
+      }
+    },
+    "Status.SourceUnavailable %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t read “%@”"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”を読み込めません"
+          }
+        }
+      }
+    },
+    "Status.Watching %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving new files from %1$@ to %2$@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新しいファイルを“%1$@”から“%2$@”に移動します"
           }
         }
       }

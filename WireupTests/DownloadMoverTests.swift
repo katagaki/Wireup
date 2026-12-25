@@ -6,6 +6,7 @@ final class DownloadMoverTests {
     private let root: URL
     private let downloads: URL
     private let iCloudDrive: URL
+    private let destination: URL
     private let mover: DownloadMover
     private let start = Date.now.addingTimeInterval(-60)
 
@@ -13,9 +14,15 @@ final class DownloadMoverTests {
         root = FileManager.default.temporaryDirectory.appending(path: "WireupTests-\(UUID().uuidString)")
         downloads = root.appending(path: "Downloads")
         iCloudDrive = root.appending(path: "iCloud")
+        destination = iCloudDrive.appending(path: "Downloads")
         try FileManager.default.createDirectory(at: downloads, withIntermediateDirectories: true)
         try FileManager.default.createDirectory(at: iCloudDrive, withIntermediateDirectories: true)
-        mover = DownloadMover(source: downloads, iCloudDrive: iCloudDrive, settleTime: 5)
+        mover = DownloadMover(
+            source: downloads,
+            destination: destination,
+            createDestinationIfParentExists: true,
+            settleTime: 5
+        )
     }
 
     deinit {
@@ -117,14 +124,55 @@ final class DownloadMoverTests {
     @Test func doesNotCreateMissingICloudDrive() async throws {
         try FileManager.default.removeItem(at: iCloudDrive)
         try write("report.pdf")
-        #expect(await scanUntilSettled().problem == .iCloudDriveUnavailable)
+        #expect(await scanUntilSettled().problem == .destinationUnavailable)
         #expect(try remaining == ["report.pdf"])
         #expect(!FileManager.default.fileExists(atPath: iCloudDrive.path))
     }
 
-    @Test func reportsMissingDownloads() async throws {
+    @Test func doesNotCreateMissingCustomDestination() async throws {
+        let customDestination = root.appending(path: "CustomDestination")
+        await mover.configure(
+            source: downloads,
+            destination: customDestination,
+            createDestinationIfParentExists: false
+        )
+        try write("report.pdf")
+        #expect(await scanUntilSettled().problem == .destinationUnavailable)
+        #expect(try remaining == ["report.pdf"])
+        #expect(!FileManager.default.fileExists(atPath: customDestination.path))
+    }
+
+    @Test func reportsMissingSource() async throws {
         try FileManager.default.removeItem(at: downloads)
-        #expect(await scanUntilSettled().problem == .downloadsUnavailable)
+        #expect(await scanUntilSettled().problem == .sourceUnavailable)
+    }
+
+    @Test func reportsSameFolderAndLeavesFilesUntouched() async throws {
+        await mover.configure(
+            source: downloads,
+            destination: downloads,
+            createDestinationIfParentExists: false
+        )
+        try write("report.pdf")
+        #expect(await scanUntilSettled().problem == .sameFolder)
+        #expect(try remaining == ["report.pdf"])
+    }
+
+    @Test func switchesSourceAndDestinationFolders() async throws {
+        let customSource = root.appending(path: "CustomSource")
+        let customDestination = root.appending(path: "CustomDestination")
+        try FileManager.default.createDirectory(at: customSource, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: customDestination, withIntermediateDirectories: true)
+        await mover.configure(
+            source: customSource,
+            destination: customDestination,
+            createDestinationIfParentExists: false
+        )
+        try Data("hello".utf8).write(to: customSource.appending(path: "note.txt"))
+        let result = await scanUntilSettled()
+        #expect(result.moved == ["note.txt"])
+        let movedContents = try String(contentsOf: customDestination.appending(path: "note.txt"), encoding: .utf8)
+        #expect(movedContents == "hello")
     }
 
     @Test func rulesSurviveEncoding() throws {
